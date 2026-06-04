@@ -1,0 +1,219 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Coraline Palette */
+    --coraline-bg: #0B0D17;
+    --coraline-bg-secondary: #1A1D2E;
+    --coraline-accent: #FF6B35;
+    --coraline-accent-secondary: #E94560;
+    --coraline-text: #F0E6D2;
+    --coraline-text-secondary: #8B9BB4;
+    --coraline-thread: #D4A373;
+    --coraline-light: #4ECDC4;
+
+    --background: 233 43% 7%;
+    --foreground: 38 43% 88%;
+    --card: 233 30% 14%;
+    --card-foreground: 38 43% 88%;
+    --popover: 233 30% 14%;
+    --popover-foreground: 38 43% 88%;
+    --primary: 18 100% 60%;
+    --primary-foreground: 233 43% 7%;
+    --secondary: 348 80% 59%;
+    --secondary-foreground: 38 43% 88%;
+    --muted: 233 30% 14%;
+    --muted-foreground: 220 20% 62%;
+    --accent: 174 62% 55%;
+    --accent-foreground: 233 43% 7%;
+    --destructive: 348 80% 59%;
+    --destructive-foreground: 38 43% 88%;
+    --border: 233 30% 20%;
+    --input: 233 30% 20%;
+    --ring: 18 100% 60%;
+    --radius: 0.625rem;
+
+    font-family: 'Inter', sans-serif;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--coraline-bg);
+    color: var(--coraline-text);
+    overflow-x: hidden;
+    font-family: 'Inter', sans-serif;
+  }
+
+  /* Vignette Effect */
+  body::after {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    pointer-events: none;
+    z-index: 9999;
+    box-shadow: inset 0 0 150px 60px rgba(0, 0, 0, 0.6);
+  }
+
+  /* Custom Scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--coraline-bg);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--coraline-thread);
+    border-radius: 3px;
+  }
+
+  /* Typography */
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Cinzel', serif;
+    letter-spacing: 0.08em;
+  }
+}
+
+@layer components {
+  .font-cinzel {
+    font-family: 'Cinzel', serif;
+  }
+  .font-cinzel-decorative {
+    font-family: 'Cinzel Decorative', serif;
+  }
+  .font-inter {
+    font-family: 'Inter', sans-serif;
+  }
+  .font-mono-label {
+    font-family: 'Courier New', monospace;
+  }
+
+  /* Text colors */
+  .text-cream {
+    color: var(--coraline-text);
+  }
+  .text-cream-secondary {
+    color: var(--coraline-text-secondary);
+  }
+  .text-pumpkin {
+    color: var(--coraline-accent);
+  }
+  .text-magenta {
+    color: var(--coraline-accent-secondary);
+  }
+  .text-thread {
+    color: var(--coraline-thread);
+  }
+
+  /* Background colors */
+  .bg-coraline {
+    background-color: var(--coraline-bg);
+  }
+  .bg-coraline-secondary {
+    background-color: var(--coraline-bg-secondary);
+  }
+
+  /* Eye blink animation */
+  @keyframes eyeBlink {
+    0%, 90%, 100% { transform: scaleY(1); }
+    95% { transform: scaleY(0.1); }
+  }
+
+  .animate-eye-blink {
+    animation: eyeBlink 4s ease-in-out infinite;
+  }
+
+  .animate-eye-blink-delayed {
+    animation: eyeBlink 4s ease-in-out infinite;
+    animation-delay: 1.3s;
+  }
+
+  .animate-eye-blink-delayed-2 {
+    animation: eyeBlink 4s ease-in-out infinite;
+    animation-delay: 2.6s;
+  }
+
+  /* Thread dash animation */
+  @keyframes threadDraw {
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  .animate-thread {
+    stroke-dasharray: 1000;
+    stroke-dashoffset: 1000;
+    animation: threadDraw 2s ease-out forwards;
+  }
+
+  /* Gradient shift background */
+  @keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  .animate-gradient-shift {
+    background-size: 200% 200%;
+    animation: gradientShift 15s ease infinite;
+  }
+
+  /* Dust particles */
+  @keyframes float {
+    0%, 100% { transform: translateY(0) translateX(0); opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { transform: translateY(-100px) translateX(50px); opacity: 0; }
+  }
+
+  .animate-float {
+    animation: float 8s ease-in-out infinite;
+  }
+
+  .animate-float-delayed {
+    animation: float 10s ease-in-out infinite;
+    animation-delay: 2s;
+  }
+
+  .animate-float-delayed-2 {
+    animation: float 7s ease-in-out infinite;
+    animation-delay: 4s;
+  }
+
+  /* Glow pulse */
+  @keyframes glowPulse {
+    0%, 100% { opacity: 0.4; }
+    50% { opacity: 0.8; }
+  }
+
+  .animate-glow-pulse {
+    animation: glowPulse 3s ease-in-out infinite;
+  }
+
+  /* Sewing stitch border */
+  .sewing-stitch {
+    border: 2px dashed var(--coraline-thread);
+    border-radius: 8px;
+  }
+
+  /* Glass card effect */
+  .glass-card {
+    background: rgba(26, 29, 46, 0.7);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(212, 163, 115, 0.2);
+    border-radius: 12px;
+  }
+}
